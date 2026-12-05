@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "999232013403",
+    "project_id": "pimpalgaonthote-15036",
+    "storage_bucket": "pimpalgaonthote-15036.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999232013403:android:bc90d5a1dfa5fd6ca6ab7e",
+        "android_client_info": {
+          "package_name": "com.example.pimpalgaonthote"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "999232013403-encasbe6f41n0cgmjrmt8okejik4s579.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCldz3vn3ZQbnB8rGAjoub5eO09AreGI2M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "999232013403-encasbe6f41n0cgmjrmt8okejik4s579.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "999232013403-nv1d4fkafvcn1rmhg9uao5rb08m1su0s.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.sankar"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999232013403:android:680a6e60ffa3c9d7a6ab7e",
+        "android_client_info": {
+          "package_name": "com.example.userfeedback"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "999232013403-encasbe6f41n0cgmjrmt8okejik4s579.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCldz3vn3ZQbnB8rGAjoub5eO09AreGI2M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "999232013403-encasbe6f41n0cgmjrmt8okejik4s579.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "999232013403-nv1d4fkafvcn1rmhg9uao5rb08m1su0s.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.sankar"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

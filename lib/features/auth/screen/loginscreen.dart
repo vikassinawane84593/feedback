@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:userfeedback/features/feedback/screen/userdetailscreen.dart';
+import 'package:userfeedback/features/feedback/servise/googlelogin.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -110,7 +111,6 @@ class _LoginScreenState extends State<LoginScreen>
 
                     const SizedBox(height: 45),
 
-                    // Illustration
                     Container(
                       height: 190,
                       width: 190,
@@ -159,10 +159,15 @@ class _LoginScreenState extends State<LoginScreen>
                       height: 56,
                       child: ElevatedButton(
                         onPressed: () {
-                          Navigator.push(
+                         /* Navigator.push(
                               context, MaterialPageRoute(builder: (_) =>
                               UserDetailsScreen())
-                          );
+                          );*/
+
+                          GoogleLogin login = GoogleLogin();
+                          login.signInWithGoogle();
+
+                          
                         },child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
