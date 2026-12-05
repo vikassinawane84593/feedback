@@ -150,4 +150,14 @@ class DatabaseService {
 
     return await db.query('media_files');
   }
+
+  Future<void> printAllMedia() async {
+    final db = await database;
+
+    final result = await db.query('media_files');
+
+    for (var media in result) {
+      print('MEDIA DATA: $media');
+    }
+  }
 }

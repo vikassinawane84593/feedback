@@ -76,7 +76,9 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => const MediaCollectionScreen(),
+            builder: (_) => MediaCollectionScreen(
+              userId: widget.userId,
+            ),
           ),
         );
       } else {

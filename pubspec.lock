@@ -222,6 +222,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "9.1.2"
+  flutter_csv:
+    dependency: "direct main"
+    description:
+      name: flutter_csv
+      sha256: "3db16df548d42433504bd55d79fea2e1ea23d454d4f3b09ce37e25df5015d7f9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
   flutter_lints:
     dependency: "direct dev"
     description:

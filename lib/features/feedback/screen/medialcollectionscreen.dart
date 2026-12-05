@@ -4,11 +4,18 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:filesaverplus/filesaverplus.dart';
+import 'package:userfeedback/features/feedback/servise/databaseservise.dart';
 
 import 'thanksscreen.dart';
 
 class MediaCollectionScreen extends StatefulWidget {
-  const MediaCollectionScreen({super.key});
+
+  final int userId;
+
+  const MediaCollectionScreen({
+    super.key,
+    required this.userId,
+  });
 
   @override
   State<MediaCollectionScreen> createState() =>
@@ -17,6 +24,7 @@ class MediaCollectionScreen extends StatefulWidget {
 
 class _MediaCollectionScreenState
     extends State<MediaCollectionScreen> {
+  final DatabaseService databaseService = DatabaseService();
 
   final ImagePicker picker = ImagePicker();
   final FileSaverPlus fileSaver = FileSaverPlus();
@@ -98,7 +106,7 @@ class _MediaCollectionScreenState
   // Save images and video
   Future<void> saveMedia() async {
     if (selectedImages.isEmpty && selectedVideo == null) {
-      showMessage('Please select an image or video first');
+      showMessage('Please select image or video');
       return;
     }
 
@@ -109,7 +117,7 @@ class _MediaCollectionScreenState
     try {
       int savedCount = 0;
 
-      // Save images
+      // Save Images
       for (final image in selectedImages) {
         final bytes = await image.readAsBytes();
 
@@ -120,12 +128,18 @@ class _MediaCollectionScreenState
         );
 
         if (path != null) {
+          await databaseService.insertMedia(
+            userId: widget.userId,
+            fileUri: path,
+            fileName: image.name,
+            mediaType: 'image',
+          );
+
           savedCount++;
-          debugPrint('Image saved: $path');
         }
       }
 
-      // Save video
+      // Save Video
       if (selectedVideo != null) {
         final bytes = await selectedVideo!.readAsBytes();
 
@@ -136,20 +150,26 @@ class _MediaCollectionScreenState
         );
 
         if (path != null) {
+          await databaseService.insertMedia(
+            userId: widget.userId,
+            fileUri: path,
+            fileName: selectedVideo!.name,
+            mediaType: 'video',
+          );
+
           savedCount++;
-          debugPrint('Video saved: $path');
         }
       }
 
       if (!mounted) return;
 
-      showMessage('$savedCount media files saved successfully');
+      showMessage('$savedCount media files saved in SQLite and Downloads');
+
+      await databaseService.printAllMedia();
 
     } catch (e) {
       if (!mounted) return;
-
-      showMessage('Error saving media: $e');
-
+      showMessage('Error: $e');
     } finally {
       if (mounted) {
         setState(() {
