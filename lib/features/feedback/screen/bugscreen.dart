@@ -1,9 +1,15 @@
 
 import 'package:flutter/material.dart';
 import 'package:userfeedback/features/feedback/screen/thanksscreen.dart';
+import 'package:userfeedback/features/feedback/servise/databaseservise.dart';
 
 class BugDescriptionScreen extends StatefulWidget {
-  const BugDescriptionScreen({super.key});
+  final int userId;
+
+  const BugDescriptionScreen({
+    super.key,
+    required this.userId,
+  });
 
   @override
   State<BugDescriptionScreen> createState() =>
@@ -15,6 +21,10 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
 
   final titleController = TextEditingController();
   final descriptionController = TextEditingController();
+
+  final DatabaseService databaseService = DatabaseService();
+
+  bool isLoading = false;
 
   String selectedCategory = 'UI / Design';
 
@@ -31,6 +41,65 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
     titleController.dispose();
     descriptionController.dispose();
     super.dispose();
+  }
+
+  // Save Bug Details in SQLite
+  Future<void> saveBugDetails() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      final result = await databaseService.updateBugDetails(
+        userId: widget.userId,
+        title: titleController.text.trim(),
+        category: selectedCategory,
+        description: descriptionController.text.trim(),
+      );
+
+      if (!mounted) return;
+
+      if (result > 0) {
+
+        await databaseService.getAllUsers();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bug details saved successfully!'),
+          ),
+        );
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ThankYouScreen(),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('User record not found!'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Database Error: $e'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -81,12 +150,9 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
 
                 TextFormField(
                   controller: titleController,
-                  style: TextStyle(
-
-                      fontWeight: FontWeight.bold,
-
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
                     color: Colors.black,
-
                     fontSize: 16,
                   ),
                   decoration: InputDecoration(
@@ -95,7 +161,6 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
-
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
@@ -115,7 +180,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                 const SizedBox(height: 10),
 
                 DropdownButtonFormField<String>(
-                    value: selectedCategory,
+                  value: selectedCategory,
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.category_outlined),
                     border: OutlineInputBorder(
@@ -170,11 +235,10 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                   width: double.infinity,
                   height: 55,
                   child: ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-Navigator.push(context, MaterialPageRoute(builder: (_)=>ThankYouScreen()));                      }
-                    },
-                    child: const Row(
+                    onPressed: isLoading ? null : saveBugDetails,
+                    child: isLoading
+                        ? const CircularProgressIndicator()
+                        : const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text('Continue'),

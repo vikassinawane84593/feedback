@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:userfeedback/features/auth/screen/loginscreen.dart';
 
-import 'screens/login_screen.dart';
 import '../../feedback/screen/userdetailscreen.dart';
 
 class AuthWrapper extends StatelessWidget {

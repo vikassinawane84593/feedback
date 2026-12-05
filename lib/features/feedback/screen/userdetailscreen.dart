@@ -1,20 +1,26 @@
 
 import 'package:flutter/material.dart';
 import 'package:userfeedback/features/feedback/screen/bugscreen.dart';
+import 'package:userfeedback/features/feedback/servise/databaseservise.dart';
 
 class UserDetailsScreen extends StatefulWidget {
   const UserDetailsScreen({super.key});
 
   @override
-  State<UserDetailsScreen> createState() => _UserDetailsScreenState();
+  State<UserDetailsScreen> createState() =>
+      _UserDetailsScreenState();
 }
 
 class _UserDetailsScreenState extends State<UserDetailsScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController contactController = TextEditingController();
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final contactController = TextEditingController();
+
+  final DatabaseService databaseService = DatabaseService();
+
+  bool isLoading = false;
 
   @override
   void dispose() {
@@ -63,6 +69,55 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     );
   }
 
+  Future<void> saveUserDetails() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      final int userId = await databaseService.insertUserDetails(
+        name: nameController.text.trim(),
+        email: emailController.text.trim(),
+        contact: contactController.text.trim(),
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('User details saved successfully!'),
+        ),
+      );
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => BugDescriptionScreen(
+            userId: userId,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Database Error: $e'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).colorScheme.primary;
@@ -106,22 +161,20 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black
+                      color: Colors.black,
                     ),
                   ),
                 ),
 
                 const SizedBox(height: 10),
 
-                Text(
-                  'Please provide your details before submitting '
-                      'your feedback.',
+                const Text(
+                  'Please provide your details before submitting your feedback.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 15,
-                    color: Color.lerp(Colors.black, Colors.white, 0.1),
+                    color: Colors.grey,
                     height: 1.5,
-                    fontWeight: FontWeight.bold
                   ),
                 ),
 
@@ -160,11 +213,10 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                   width: double.infinity,
                   height: 55,
                   child: ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-Navigator.push(context, MaterialPageRoute(builder: (_)=>BugDescriptionScreen()));                      }
-                    },
-                    child: const Row(
+                    onPressed: isLoading ? null : saveUserDetails,
+                    child: isLoading
+                        ? const CircularProgressIndicator()
+                        : const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text('Continue'),
