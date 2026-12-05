@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:userfeedback/features/feedback/screen/medialcollectionscreen.dart';
 import 'package:userfeedback/features/feedback/screen/thanksscreen.dart';
 import 'package:userfeedback/features/feedback/servise/databaseservise.dart';
 
@@ -75,7 +76,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ThankYouScreen(),
+            builder: (_) => const MediaCollectionScreen(),
           ),
         );
       } else {

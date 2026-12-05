@@ -45,6 +45,7 @@ dependencies:
   csv: ^8.0.0
   firebase_auth: ^7.0.1
   google_sign_in: ^7.2.0
+  filesaverplus: ^0.0.5
 
 dev_dependencies:
   flutter_test:

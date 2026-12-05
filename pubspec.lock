@@ -153,6 +153,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.9.3+6"
+  filesaverplus:
+    dependency: "direct main"
+    description:
+      name: filesaverplus
+      sha256: b8557d6fcb2e85c0ca8a1eb209e4ec0b0b8d9e3deff6897be5afc03fa3ec7be5
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.5"
   firebase_auth:
     dependency: "direct main"
     description:
