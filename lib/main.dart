@@ -126,7 +126,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      home: ExportScreen()//BiometricTest()//AuthWrapper(       )
+      home: AuthWrapper()//BiometricTest()//AuthWrapper(       )
     );
   }
 }
